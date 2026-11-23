@@ -206,4 +206,54 @@ export const works = [
     },
   ],
 },
+{
+  slug: "i-became-the-heavenly-demon-cults-son-in-law-too-quickly",
+  title: "กลายเป็นลูกเขยสำนักเทพมารไปเสียแล้ว",
+  type: "นิยาย",
+  status: "กำลังอัปเดต",
+  episode: 0,
+  cover: "/covers/i-became-the-heavenly-demon-cults-son-in-law-too-quickly.png",
+  illustrations: [
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/01.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/02.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/03.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/04.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/05.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/06.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/07.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/09.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/18.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/26.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/37.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/48.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/55.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/65.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/80.png",
+  "/illustrations/i-became-the-heavenly-demon-cults-son-in-law-too-quickly/115.png",
+],
+  recommendations: 0,
+  description: "พีอันโซ อดีตศิษย์สำนักนักฆ่าผู้รอดชีวิตจากการล่มสลายของสำนัก ปรารถนาเพียงใช้ชีวิตอย่างสงบสุข ห่างไกลจากความวุ่นวายในยุทธภพ ทว่าทุกอย่างกลับเปลี่ยนไป เมื่อเขาบังเอิญช่วยชีวิตหญิงงามลึกลับที่บาดเจ็บอยู่ริมแม่น้ำ จากความสัมพันธ์ที่เริ่มต้นด้วยความบังเอิญ ทั้งสองค่อยๆ ผูกพันจนตกลงใช้ชีวิตคู่ร่วมกัน แต่แล้วความสงบสุขที่เขาใฝ่ฝันก็พังทลายลง เมื่อค้นพบว่าภรรยาของตนไม่ใช่สตรีธรรมดา หากเป็น ชอนวอลยอง บุตรสาวเพียงคนเดียวของเทพมาร ผู้ปกครองสำนักเทพมารอันยิ่งใหญ่! แถมตอนนี้นางยังตั้งครรภ์ลูกของเขาอีกด้วย! เพื่อให้ได้รับการยอมรับในฐานะบุตรเขย พีอันโซจำต้องเข้าสู่สำนักเทพมาร และถูกส่งไปประจำหน่วยโลหิตทมิฬ กองกำลังเดนตายที่ขึ้นชื่อเรื่องอัตราการเสียชีวิตอันน่าสะพรึงกลัว ท่ามกลางการแก่งแย่งอำนาจ ความขัดแย้งภายในสำนัก และศัตรูที่ซ่อนตัวอยู่ในเงามืด อดีตนักฆ่าผู้ต้องการเพียงใช้ชีวิตสงบสุขจึงต้องงัดทั้งฝีมือและเล่ห์เหลี่ยมออกมา เพื่อพิสูจน์ว่าตนคู่ควรกับตำแหน่งลูกเขยแห่งสำนักเทพมาร!",
+  tags: [
+    "กำลังภายใน", "ยุทธภพ", "สำนักมาร", "พระเอกเก่ง", "เติบโต", "เอาชีวิตรอด", "คอมเมดี้", "แอ็กชั่น", "อัจฉริยะ"
+  ],
+
+  platforms: [
+    {
+      id: "kairew",
+      url: "https://kairew.com/novel/WatashiWa/9768-i-became-the-heavenly-demon-cults-son-in-law-too-quickly"
+    },
+    {
+      id: "readrealm",
+      url: "https://readrealm.co/novel/E4ByVxbO9WPr3JlPA0vm"
+    },
+    {
+      id: "readtoon",
+      url: "https://readtoon.com/content/i-became-the-heavenly-demon-cults-son-in-law-too-quickly"
+     },
+    {
+      id: "chaply",
+      url: "https://www.chaply.net/novels/i-became-the-heavenly-demon-cults-son-in-law-too-quickly",
+    },
+  ],
+},
 ];
