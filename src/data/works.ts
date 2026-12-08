@@ -261,4 +261,79 @@ export const works = [
     },
   ],
 },
+{
+  slug: "civil-service-hunters-grade-s-resignation-log",
+  title: "บันทึกการลาออกของฮันเตอร์ข้าราชการแรงก์ S",
+  type: "นิยาย",
+  status: "กำลังอัปเดต",
+  episode: 0,
+  cover: "/covers/civil-service-hunters-grade-s-resignation-log.png",
+  illustrations: [
+  
+],
+  recommendations: 0,
+  description: "ยุนซอรา ข้าราชการระดับล่างผู้เป็นฮันเตอร์แรงก์ F คิดว่าตัวเองจะต้องใช้ชีวิตแบบนี้ไปตลอด จนกระทั่งถูกทิ้งให้อยู่ตามลำพังในดันเจี้ยน ในวินาทีที่ความตายอยู่ตรงหน้า เธอเผลอสบถด่าระบบออกไปโดยไม่รู้ตัว ทว่าคำสบถนั้นกลับนำไปสู่การทำพันธสัญญากับผู้ดูแลระบบ และทำให้เธอก้าวกระโดดจากแรงก์ F เป็นแรงก์ S! อุตส่าห์แข็งแกร่งขึ้นทั้งที ซอราจึงตั้งใจจะลาออกจากงานราชการเฮงซวยที่ต้องทำโอทีทุกวัน แต่ไหนจะผู้ดูแลระบบจอมส่งอีโมติคอน ซ้ายมือก็มีผู้ย้อนเวลา ขวามือก็มีผู้หวนคืน รู้ตัวอีกทีเธอก็กลายเป็นศูนย์กลางของสารพัดเรื่องวุ่นวายไปซะแล้ว แล้วแบบนี้ฉันจะได้ลาออกจริงๆ ไหมเนี่ย? ความยากในการลาออกระดับ SSS+ จงเอาชีวิตรอดให้ได้ มนุษย์เงินเดือน!",
+  tags: [
+    "แฟนตาซี", "โรแมนซ์แฟนตาซี", "ฮันเตอร์", "ดันเจี้ยน", "ระบบ", "ตัวเอกเก่ง", "คอมเมดี้", "แอ็กชั่น"
+  ],
+
+  platforms: [
+    {
+      id: "kairew",
+      url: "https://kairew.com/novel/WatashiWa/10470-civil-service-hunters-grade-s-resignation-log"
+    },
+    {
+      id: "readrealm",
+      url: "https://readrealm.co/novel/PydDpYmzEXoE3l61v2qJ"
+    },
+    {
+      id: "readtoon",
+      url: "https://readtoon.com/content/civil-service-hunters-grade-s-resignation-log"
+     },
+    {
+      id: "chaply",
+      url: "https://www.chaply.net/novels/civil-service-hunters-grade-s-resignation-log",
+    },
+  ],
+},
+{
+  slug: "a-rankers-guide-to-the-good-life",
+  title: "คู่มือการใช้ชีวิตให้สมกับเป็นแรงเกอร์",
+  type: "นิยาย",
+  status: "กำลังอัปเดต",
+  episode: 0,
+  cover: "/covers/a-rankers-guide-to-the-good-life.png",
+  illustrations: [
+  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life1.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life2.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life3.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life4.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/143.png",
+],
+  recommendations: 0,
+  description: "คยอนจีโอ หรือที่รู้จักกันดีในชื่อ 'โจ' ฮันเตอร์อันดับ 1 และเป็นแรงก์ S คนแรกที่นำความเปลี่ยนแปลงมาสู่สาธารณรัฐเกาหลีเมื่อ 10 ปีก่อน ทว่าฮันเตอร์อันดับ 1 คนนี้ดันทำตัวเอื่อยเฉื่อยไปวันๆ ซะได้ จนกระทั่งมีแจ้งเตือนขึ้นว่าอันดับของเธอได้ร่วงลงมาเป็น 'อันดับ 2' ชีวิตอันแสนขี้เกียจ เอ๊ย แสนสงบของเธอก็เปลี่ยนไป! ไม่นะ เอาอันดับ 1 ของฉันคืนมาาาาาาา!!!!",
+  tags: [
+    "แฟนตาซี", "โรแมนซ์แฟนตาซี", "ฮันเตอร์", "ตัวเอกเก่ง", "ตัวเอกเทพ", "คอมเมดี้", "แอ็กชั่น", "ฮาเร็มย้อนกลับ", "ดราม่า"
+  ],
+
+  platforms: [
+    {
+      id: "kairew",
+      url: "https://kairew.com/writer-profile/WatashiWa"
+    },
+    {
+      id: "readrealm",
+      url: "https://readrealm.co/profile/102487031230626071448"
+    },
+    {
+      id: "readtoon",
+      url: "https://readtoon.com/profile/waifufanscan?tab=novel"
+     },
+    {
+      id: "chaply",
+      url: "https://www.chaply.net/u/Waifu-FS",
+    },
+  ],
+},
 ];

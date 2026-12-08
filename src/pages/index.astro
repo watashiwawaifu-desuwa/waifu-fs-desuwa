@@ -116,7 +116,7 @@ const activeBanners = banners
           </div>
 
           <div class="work-grid">
-            {works.map((work) => (
+            {[...works].reverse().map((work) => (
               <a class="work-card" href={`/title/${work.slug}`}>
                 <div class="cover-wrap">
                   <img src={work.cover} alt={`ปกเรื่อง ${work.title}`} loading="lazy" />
