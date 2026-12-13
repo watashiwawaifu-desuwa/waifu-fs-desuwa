@@ -265,7 +265,7 @@ export const works = [
   slug: "civil-service-hunters-grade-s-resignation-log",
   title: "บันทึกการลาออกของฮันเตอร์ข้าราชการแรงก์ S",
   type: "นิยาย",
-  status: "กำลังอัปเดต",
+  status: "จบแล้ว",
   episode: 0,
   cover: "/covers/civil-service-hunters-grade-s-resignation-log.png",
   illustrations: [
