@@ -318,19 +318,19 @@ export const works = [
   platforms: [
     {
       id: "kairew",
-      url: "https://kairew.com/writer-profile/WatashiWa"
+      url: "https://kairew.com/novel/WatashiWa/10918-a-rankers-guide-to-the-good-life"
     },
     {
       id: "readrealm",
-      url: "https://readrealm.co/profile/102487031230626071448"
+      url: "https://readrealm.co/novel/2e14bPpOGmXK3JxYD869"
     },
     {
       id: "readtoon",
-      url: "https://readtoon.com/profile/waifufanscan?tab=novel"
+      url: "https://readtoon.com/content/a-rankers-guide-to-the-good-life"
      },
     {
       id: "chaply",
-      url: "https://www.chaply.net/u/Waifu-FS",
+      url: "https://www.chaply.net/novels/a-rankers-guide-to-the-good-life",
     },
   ],
 },
