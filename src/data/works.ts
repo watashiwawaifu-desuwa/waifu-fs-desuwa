@@ -300,7 +300,7 @@ export const works = [
   slug: "a-rankers-guide-to-the-good-life",
   title: "คู่มือการใช้ชีวิตให้สมกับเป็นแรงเกอร์",
   type: "นิยาย",
-  status: "รออัปเดต",
+  status: "กำลังอัปเดต",
   episode: 0,
   cover: "/covers/a-rankers-guide-to-the-good-life.png",
   illustrations: [
