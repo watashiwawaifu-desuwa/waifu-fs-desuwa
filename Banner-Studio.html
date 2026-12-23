@@ -1,0 +1,104 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waifu-FS • จัดแบนเนอร์</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0910;color:#fff7fb;font:15px/1.55 "Leelawadee UI",Tahoma,sans-serif}
+main{width:min(1120px,92%);margin:24px auto 40px}header,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #302732;padding:0 0 16px;margin-bottom:22px}strong{font:900 22px system-ui;letter-spacing:-1px}em{color:#f28bb6;font-style:normal}
+small,p{color:#c8bacc;margin:4px 0;font-size:14px}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+form{margin:22px 0}fieldset{border:1px solid #403243;border-radius:16px;background:#17131d;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:20px;min-width:0}
+label{min-width:0;font-weight:600}input,select,button{display:block;font:inherit;background:#0d0b11;color:inherit;border:1px solid #47374b;border-radius:10px;padding:10px;width:100%;margin-top:6px}
+input[type=file]{font-size:13px}input::file-selector-button{background:#392839;color:#ffd7eb;border:0;padding:5px 12px;border-radius:6px;margin-right:10px;cursor:pointer}
+button{background:#fa9dc5;color:#240f1a;font-weight:700;cursor:pointer;width:auto;padding:11px 20px}
+button[type=reset]{background:none;color:#e0cfdf}section{margin:14px 2px}.actions{display:flex;gap:10px}#status{color:#f9bfd9;overflow-wrap:anywhere}
+.stage{background:radial-gradient(ellipse at 50% 20%,#251a2b,transparent 65%),#100e15;border:1px solid #302732;border-radius:18px;padding:18px;margin:14px 0}
+.scene{width:100%;margin:auto;position:relative;padding-top:7.5%}
+.back,.model{display:block;width:100%}.back{aspect-ratio:5/1;background:linear-gradient(125deg,#1f1a29,#533453,#201929);border-radius:16px;object-fit:cover}
+.model{position:absolute;inset:0;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 7px #05021355)}
+[hidden]{display:none!important}.narrow{max-width:390px;margin:auto}.narrow .scene{padding-top:8.51064%}.narrow .back{aspect-ratio:940/400;border-radius:12px}
+@media(max-width:620px){fieldset{grid-template-columns:1fr;padding:14px}main{width:94%}h1{font-size:21px}.stage{padding:12px}}
+</style>
+<main><header><strong>Waifu<em>-FS</em></strong><small>ทำงานในเครื่อง • รูปอยู่ในเบราว์เซอร์ของคุณ</small></header>
+<h1>จัดแบนเนอร์แบบแยกชั้น</h1><p>เลือกภาพพื้นหลังและตัวละครพื้นใส แล้วดูตัวอย่างทั้งสองขนาดก่อนบันทึก</p>
+<form id="tool"><fieldset>
+<label>เรื่อง<select id="title"></select></label>
+<label>ลำดับแบนเนอร์<input id="order" type="number" required min="1" max="999" value="1"></label>
+<label id="custom" hidden>ลิงก์หน้าเรื่องหรือ slug<input id="address" placeholder="/title/ชื่อเรื่องภาษาอังกฤษ/"></label>
+</fieldset>
+<fieldset style="margin-top:12px">
+<label>พื้นหลัง · คอม 1600 × 320<input required type="file" id="bg" accept=".png,.webp,.jpg,.jpeg,.avif,.gif"></label>
+<label>ตัวโมเดล · PNG หรือ WebP พื้นใส<input id="fg" type="file" accept=".png,.webp,.avif"></label>
+<label>พื้นหลัง · มือถือ 940 × 400 ถ้ามี<input id="bgm" type="file" accept=".png,.webp,.jpg,.jpeg,.avif,.gif"></label>
+<label>ตัวโมเดล · มือถือ ถ้ามี<input id="fgm" type="file" accept=".png,.webp,.avif"></label>
+</fieldset>
+<section><div id="status" aria-live="polite"></div><div class="actions"><button type="reset">เริ่มใหม่</button><button type="submit">บันทึกแบนเนอร์ .zip</button></div></section>
+<div class="stage"><h2>คอมพิวเตอร์</h2><div class="scene"><img class="back" alt=""><img class="model" hidden alt=""></div></div>
+<div class="stage"><h2>มือถือ</h2><div class="narrow"><div class="scene"><img class="back" alt=""><img class="model" hidden alt=""></div></div></div>
+<p>เมื่อได้ไฟล์ ZIP แล้ว แตกไฟล์และนำโฟลเดอร์ชื่อขึ้นต้นด้วยเลขไปวางใน public&#92;banners เพียงชั้นเดียว ถ้าเปลี่ยนนามสกุลรูป ให้เอารูปเดิมที่ชื่อซ้ำออกด้วย</p>
+</form></main>
+<script>
+const $=id=>document.getElementById(id);
+for(const book of [{"slug":"a-rankers-guide-to-the-good-life","title":"คู่มือการใช้ชีวิตให้สมกับเป็นแรงเกอร์"},{"slug":"civil-service-hunters-grade-s-resignation-log","title":"บันทึกการลาออกของฮันเตอร์ข้าราชการแรงก์ S"},{"slug":"i-became-the-heavenly-demon-cults-son-in-law-too-quickly","title":"กลายเป็นลูกเขยสำนักเทพมารไปเสียแล้ว"},{"slug":"return-of-the-disaster-class-young-lord","title":"การหวนคืนของคุณชายคนเล็กระดับมหันตภัย"},{"slug":"the-100-curses-of-illeston-mansion","title":"100 คำสาปแห่งคฤหาสน์อิลเลสตัน"},{"slug":"the-reluctant-dictator-for-life","title":"กลายเป็นเผด็จการตลอดชีพโดยไม่ได้ตั้งใจ"},{"slug":"returning-chaebol-heir-delivers-sweet-revenge","title":"การกลับมาของหลานชายตระกูลแชโบล คราวนี้จะขอเอาคืน"},{"slug":"i-became-the-necromancer-of-the-academy","title":"กลายเป็นเนโครแมนเซอร์แห่งสถาบัน"},{"slug":"surviving-the-assassin-academy-as-a-professor","title":"ศาสตราจารย์อัจฉริยะแห่งโรงเรียนลอบสังหาร"}]) $('title').add(new Option(book.title,book.slug));
+$('title').add(new Option('เรื่องอื่น ๆ …',''));
+function slug(){
+ let s=$('title').value||$('address').value.trim();
+ if(!/^[a-z0-9-]+$/i.test(s)) {
+  try {s=new URL(s,'https://waifu-fs.com').pathname.match(/^\/title\/([a-z0-9-]+)\/?$/i)?.[1]||''}catch{return ''}
+ }
+ return s;
+}
+const folder=()=>String(Number($('order').value)).padStart(2,'0')+' '+slug().replaceAll('-',' ');
+const file=id=>$(id).files[0];
+const urls=new Map();
+function preview(){
+ $('custom').hidden=Boolean($('title').value);
+ $('address').required=!$('custom').hidden;
+ $('status').textContent=slug()?folder():'ใส่ลิงก์หน้าเรื่องที่มีใน works.ts';
+ for (const old of urls.values()) URL.revokeObjectURL(old);
+ urls.clear();
+ for(const id of ['bg','fg','bgm','fgm']) if(file(id))urls.set(id,URL.createObjectURL(file(id)));
+ document.querySelectorAll('.scene').forEach((scene,i)=>{
+  const [bg,fg]=scene.querySelectorAll('img');
+  const back=urls.get(i?'bgm':'bg')||urls.get('bg');
+  const model=urls.get(i?'fgm':'fg')||urls.get('fg')||urls.get('fgm');
+  if(back)bg.src=back;else bg.removeAttribute('src');
+  fg.hidden=!model;
+  if(model)fg.src=model;else fg.removeAttribute('src');
+ });
+}
+// ZIP แบบเก็บไฟล์ต้นฉบับ เข้ารหัสชื่อโฟลเดอร์ด้วย UTF-8
+function zip(items){
+ const a=[],b=[];let offset=0,size=0;
+ const u16=n=>[n&255,(n>>>8)&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ const table=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);return n});
+ for (const [path,bytes] of items){
+  const name=new TextEncoder().encode(path);
+  let crc=-1;for(const byte of bytes)crc=(crc>>>8)^table[(crc^byte)&255];
+  const fields=[...u16(20),...u16(2048),...u16(0),...u16(0),...u16(33),...u32(~crc),...u32(bytes.length),...u32(bytes.length),...u16(name.length),0,0];
+  const h=new Uint8Array([...u32(0x04034b50),...fields,...name]);
+  const c=new Uint8Array([...u32(0x02014b50),...u16(20),...fields,...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);
+  a.push(h,bytes);b.push(c);offset+=h.length+bytes.length;size+=c.length;
+ }
+ const end=new Uint8Array([...u32(0x06054b50),0,0,0,0,...u16(items.length),...u16(items.length),...u32(size),...u32(offset),0,0]);
+ return new Blob([...a,...b,end],{type:'application/zip'});
+}
+$('tool').oninput=preview;
+$('tool').onreset=()=>setTimeout(preview,0);
+$('tool').onsubmit=async event=>{
+ event.preventDefault();
+ if(!slug()){$('status').textContent='ตรวจลิงก์หน้าเรื่องอีกครั้ง';return}
+ const base=folder(),items=[];
+ try {
+  for(const [id,path] of [['bg','พื้นหลัง/main'],['bgm','พื้นหลัง/mobile'],['fg','ตัวโมเดล/main'],['fgm','ตัวโมเดล/mobile']]){
+   const f=file(id);if(!f)continue;
+   const ext=f.name.split('.').pop().toLowerCase();
+   if(!/^(png|webp|avif|gif|jpe?g)$/.test(ext))throw Error('ตรวจนามสกุลรูปอีกครั้ง');
+   items.push([base+'/'+path+'.'+ext,new Uint8Array(await f.arrayBuffer())]);
+  }
+  if(!file('fg')&&!file('fgm'))items.push([base+'/ตัวโมเดล/.gitkeep',new Uint8Array()]);
+  const link=document.createElement('a');link.href=URL.createObjectURL(zip(items));link.download=base+'.zip';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  $('status').textContent='เตรียมไฟล์แล้ว · '+base+'.zip';
+ }catch(err){$('status').textContent=err.message}
+};
+preview();
+</script></html>

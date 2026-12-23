@@ -1,4 +1,5 @@
 ---
+import { baseline } from "../../data/baseline";
 import { works } from "../../data/works";
 import { platforms } from "../../data/platforms";
 import RecommendButton from "../../components/RecommendButton.astro";
@@ -19,6 +20,7 @@ const workIllustrations =
 
 const workPlatforms = work.platforms.map((item) => ({
   ...platforms[item.id as keyof typeof platforms],
+  id: item.id,
   url: item.url,
 }));
 ---
@@ -32,6 +34,8 @@ const workPlatforms = work.platforms.map((item) => ({
   </head>
 
   <body>
+    <script src="../../scripts/track-reads.js"></script>
+    <script src="../../scripts/snow.js"></script>
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href="/">Waifu-<span>FS</span></a>
@@ -68,7 +72,15 @@ const workPlatforms = work.platforms.map((item) => ({
 
             <div class="meta">
               <span>{work.status}</span>
+              <span class="reads" data-read-slug={work.slug} data-base={baseline[work.slug] ?? 0}>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <strong>{baseline[work.slug] ?? 0}</strong>
+              </span>
             </div>
+           
             <div class="tag-list">
   {
     work.tags.map((tag) => (
@@ -128,6 +140,7 @@ const workPlatforms = work.platforms.map((item) => ({
     workPlatforms.map((platform) => (
       <a
   href={platform.url}
+  data-read-platform={platform.id}
   class="platform-button"
   style={`--platform-color: ${platform.color};`}
   target="_blank"
@@ -222,10 +235,6 @@ const fullImage =
 
 const lightboxClose =
   document.querySelector<HTMLButtonElement>("[data-illustration-close]");
-
-galleryOpen?.addEventListener("click", () => {
-  gallery?.showModal();
-});
 
 galleryOpen?.addEventListener("click", () => {
   gallery?.showModal();
@@ -468,6 +477,7 @@ lightbox?.addEventListener("click", (event) => {
     letter-spacing: -0.045em;
   }
 
+  .meta .reads { display:inline-flex; align-items:center; gap:7px; }
   .meta {
     display: flex;
     flex-wrap: wrap;

@@ -1,0 +1,69 @@
+/* ใช้กรอบโค้งเฉพาะพื้นหลัง เว้นด้านบนให้ตัวละครเท่ากันทุกสไลด์ */
+.promo .slides.has-folders {
+  --radius:18px;
+  --space:0%;
+  --lift:100%;
+  overflow:visible;
+  background:transparent;
+  padding-top:var(--space);
+}
+.promo .slides.has-model {
+  --space:7.5%;
+  --lift:137.5%;
+}
+.slides.has-folders > a {
+  position:relative;
+  aspect-ratio:5/1;
+  isolation:isolate;
+  border-radius:var(--radius);
+}
+.slides.has-folders > a > picture,
+.slides.has-folders > a > .poster {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border-radius:inherit;
+  overflow:hidden;
+  background:#15111b;
+}
+.slides.has-folders > a > picture > img {
+  width:100%;height:100%;object-fit:contain;
+}
+.slides.has-folders > a.folder-promo > picture > img {object-fit:cover}
+.slides.has-folders > a > picture.cutout {
+  inset:auto 0 0;
+  height:var(--lift);
+  overflow:visible;
+  background:transparent;
+  pointer-events:none;
+  z-index:1;
+}
+.slides.has-folders > a.folder-promo > picture.cutout > img {
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 4px 7px #05021355);
+  pointer-events:auto;
+  -webkit-user-drag:none;
+  user-select:none;
+}
+@media(max-width:760px) {
+  .promo .slides.has-folders {--radius:12px}
+  .promo .slides.has-model {--space:8.51064%;--lift:120%}
+  .slides.has-folders > a {aspect-ratio:940/400}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .slides.has-folders > a:not([hidden]) > .cutout {animation:wf-rise .58s ease-out both}
+  @keyframes wf-rise {from {opacity:0;transform:translateY(3%)} to {opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .slides.has-folders > a:not([hidden]) {animation:none}
+}
+/* ปรับความมืดของพื้นหลังแบนเนอร์ */
+:root {
+  --banner-darkness: 35%;
+}
+
+.slides.has-folders > a > picture:not(.cutout) > img {
+  filter: brightness(calc(100% - var(--banner-darkness)));
+}

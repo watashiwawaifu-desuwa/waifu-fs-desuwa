@@ -1,0 +1,26 @@
+/* รองรับการเลื่อนหน้าแนวตั้งและการซูมระหว่างอยู่เหนือสไลด์ */
+#waifu-home .track, #waifu-home .slides {
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#waifu-home :is(.track,.slides) :is(a,img) { -webkit-user-drag:none; }
+#waifu-home :is(.track,.slides).wf-dragging,
+#waifu-home :is(.track,.slides).wf-dragging * { cursor:grabbing; }
+#waifu-home .slides.wf-moving {
+  position:relative;
+  overflow:hidden;
+  border-radius:0;
+}
+#waifu-home .slides.wf-moving > a { animation:none; }
+#waifu-home .slides.wf-moving > a.wf-neighbor {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  pointer-events:none;
+}
+#waifu-home .slides.wf-moving > a > .cutout { animation:none; }
+/* หลังปล่อยนิ้ว ให้รูปอยู่กับที่ ไม่เล่นเอฟเฟกต์เปิดสไลด์ซ้ำ */
+#waifu-home .slides.wf-settled > a,
+#waifu-home .slides.wf-settled > a > .cutout { animation:none; }
