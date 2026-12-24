@@ -2,6 +2,9 @@ import "../styles/swipe.css";
 import "../styles/banner-layers.css";
 import { shortCount, ranked, totalCount } from "../lib/counts.js";
 
+// เปลี่ยนชื่อหัวข้อเหนือแถวการ์ดตรงนี้ได้ โดยไม่กระทบลำดับเรื่อง
+const cardHeading = 'เรื่องแนะนำ';
+
 const paths = {
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   heart: '<path fill="currentColor" stroke="none" d="M12 21 3.6 13C-2 6 6 .2 12 6 18 .2 26 6 20.4 13Z"/>',
@@ -30,7 +33,7 @@ export function mountHome(root, config) {
     </div></header>
     <main>
       <section class="spot" aria-label="การ์ดนิยาย" hidden>
-        <div class="wf-shell spot-head"><h2>${icon('star')}<span></span></h2></div>
+        <div class="wf-shell spot-head"><h2>${icon('star')}<span>${esc(cardHeading)}</span></h2></div>
         <div class="track"></div>
       </section>
       <section class="promo wf-shell" aria-label="แบนเนอร์นิยาย" hidden>
@@ -222,6 +225,10 @@ export function mountHome(root, config) {
   }
 
   const track=$('.track');
+  // ใช้ 10 อันดับเดียวกันทั้งแถวบนและแท็บประจำสัปดาห์ รวมเรื่องที่ยังไม่มีคลิก
+  const weeklyMode = config.cardMode === 'weekly';
+  const hiddenCards = new Set(config.hiddenWeeklyCards);
+  let weeklyTop = books.slice(0, 10);
   let featured=[], signature='';
   const cards=carousel($('.spot'), config.cardSeconds, index=>{
     const n=featured.length;
@@ -239,19 +246,25 @@ export function mountHome(root, config) {
       if(wrap) { void a.offsetWidth; a.style.transition=''; }
     });
   });
-  function renderCards(){
-    const order=config.cardMode==='weekly' ? ranked(books,'weekly') : [];
-    const winners=order.filter(b=>!config.hiddenWeeklyCards.includes(b.slug));
-    const list=order.length?winners:(config.cardMode==='weekly'?manual.filter(b=>!config.hiddenWeeklyCards.includes(b.slug)):manual);
-    const token=JSON.stringify([!!winners.length,list.map(b=>[b.slug,order.indexOf(b)])]);
+  function renderCards(hasRanking){
+    const list = weeklyMode
+      ? (hasRanking ? weeklyTop : manual).filter(b => !hiddenCards.has(b.slug))
+      : manual;
+    const token = JSON.stringify(list.map(b => b.slug));
     if(token===signature)return;
     signature=token;
     featured=list;
-    $('.spot-head span').textContent=winners.length?'ยอดนิยมประจำสัปดาห์':'เรื่องแนะนำ';
     track.innerHTML=list.map(b=>`<a ${link(b)} class="feature"><img src="${esc(b.cover)}" alt="${esc(b.title)}" draggable="false"></a>`).join('');
     cards.reset(list.length);
   }
-  renderCards();
+  // จองพื้นที่ระหว่างโหลดยอด ป้องกันการโชว์เรื่องที่เลือกเองก่อนอันดับหนึ่ง
+  let fallbackTimer;
+  if (weeklyMode && books.length) {
+    $('.spot').hidden = false;
+    fallbackTimer = setTimeout(() => renderCards(false), 2500);
+  } else {
+    renderCards(false);
+  }
 
   const slides=$('.slides');
   const promo=carousel($('.promo'),config.bannerSeconds,index=>{
@@ -377,9 +390,7 @@ export function mountHome(root, config) {
     const isWeek=key==='weekly';
     const state=key==='latest'?'ok':key==='hearts'?votes:reads;
     // รูปตาแสดงยอดรวมทุกแท็บ สัปดาห์ที่ยอดเท่ากัน (รวมถึง 0) ใช้ยอดรวมตัดสิน
-    const all=isWeek
-      ? [...books].sort((a,b)=>(b.weekly-a.weekly)||(b.total-a.total)).slice(0,10)
-      : ranked(books,key);
+    const all = isWeek ? weeklyTop : ranked(books,key);
     const list=all.filter(b=>[b.title,...b.tags].join(' ').toLowerCase().includes(search));
     root.querySelectorAll('[data-key]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.key===key)));
     let message='';
@@ -404,7 +415,13 @@ export function mountHome(root, config) {
     });
     Array.from(grid.children).forEach(tile=>{if(!visible.has(tile))tile.remove();});
   }
-  root.querySelectorAll('[data-key]').forEach(btn=>{btn.onclick=()=>{key=btn.dataset.key;renderBooks();};});
+  root.querySelectorAll('[data-key]').forEach(btn=>{
+    btn.onclick=()=>{
+      key=btn.dataset.key;
+      if (key==='weekly' && weeklyMode) cards.go(0);
+      renderBooks();
+    };
+  });
   $('.wf-search input').oninput=e=>{search=e.target.value.trim().toLowerCase();if(search)key='latest';renderBooks();};
   $('.wf-search input').onkeydown=e=>{if(e.key==='Enter')$('#library').scrollIntoView();};
   renderBooks();
@@ -418,7 +435,12 @@ export function mountHome(root, config) {
         b.weekly=rows?Number(r?.week_clicks??0):null;
         b.total=rows?totalCount(b.base,r?.all_clicks):null;
       }
-      renderCards();renderBooks();
+      clearTimeout(fallbackTimer);
+      if (rows) {
+        weeklyTop = [...books].sort((a,b) => (b.weekly-a.weekly) || (b.total-a.total)).slice(0,10);
+      }
+      renderCards(!!rows);
+      renderBooks();
     },
     setHearts(rows){
       if(!rows && votes==='ok')return;
