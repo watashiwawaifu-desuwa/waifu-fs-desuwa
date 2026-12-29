@@ -304,10 +304,9 @@ export const works = [
   episode: 0,
   cover: "/covers/a-rankers-guide-to-the-good-life.png",
   illustrations: [
-  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life.png",
-  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life1.png",
-  "/illustrations/a-rankers-guide-to-the-good-life/a-rankers-guide-to-the-good-life2.png",
-    "/illustrations/a-rankers-guide-to-the-good-life/143.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/143.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/362.png",
+  "/illustrations/a-rankers-guide-to-the-good-life/401.png",
 ],
   recommendations: 0,
   description: "คยอนจีโอ หรือที่รู้จักกันดีในชื่อ 'โจ' ฮันเตอร์อันดับ 1 และเป็นแรงก์ S คนแรกที่นำความเปลี่ยนแปลงมาสู่สาธารณรัฐเกาหลีเมื่อ 10 ปีก่อน ทว่าฮันเตอร์อันดับ 1 คนนี้ดันทำตัวเอื่อยเฉื่อยไปวันๆ ซะได้ จนกระทั่งมีแจ้งเตือนขึ้นว่าอันดับของเธอได้ร่วงลงมาเป็น 'อันดับ 2' ชีวิตอันแสนขี้เกียจ เอ๊ย แสนสงบของเธอก็เปลี่ยนไป! ไม่นะ เอาอันดับ 1 ของฉันคืนมาาาาาาา!!!!",
